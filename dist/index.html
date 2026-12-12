@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1746">
+<meta name="description" content="在落日的屋顶上抛出猫爪金币，升级幸运草，挑战连续九次正面。">
+<title>Paw Flip · 猫爪金币</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" id="sprites" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<script src="sprites.js"></script>
+<div id="world" class="atMenu">
+  <div class="sky" aria-hidden="true"></div>
+  <div id="stars" aria-hidden="true"></div>
+  <div class="shade"></div>
+  <header>
+    <h1 aria-label="Paw Flip"><svg class="icon"><use href="#s-cat"/></svg><span>PAW</span><span class="gold">FLIP</span></h1>
+    <nav aria-label="游戏菜单">
+      <button class="square" id="home" title="返回主菜单 (Esc)" aria-label="返回主菜单">
+        <svg class="icon" viewBox="0 0 18 18" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff6df" d="M8 1h2v2h2v2h2v2h2v2h1v2h-3v5h-4v-5H8v5H4v-5H1V9h1V7h2V5h2V3h2Z"/></svg>
+      </button>
+      <button class="square" id="sound" title="音效" aria-label="音效"><svg class="icon"><use href="#s-audio"/></svg></button>
+      <button class="square" id="score" title="统计与成就" aria-label="统计与成就"><svg class="icon"><use href="#s-award"/></svg></button>
+      <button class="square" id="help" title="玩法说明" aria-label="玩法说明"><svg class="icon"><use href="#s-help"/></svg></button>
+      <button class="square" id="settings" title="设置" aria-label="设置"><svg class="icon"><use href="#s-gear"/></svg></button>
+    </nav>
+  </header>
+  <section id="startMenu" aria-label="主菜单">
+    <div class="menuStack">
+      <div class="emblem" aria-hidden="true">
+        <div class="aura"></div>
+        <div id="menuSparks"></div>
+        <svg class="menuCoin" viewBox="0 0 64 64"><use href="#s-heads"/></svg>
+      </div>
+      <h1 class="menuTitle" aria-label="Paw Flip"><span>PAW</span><span class="gold">FLIP</span></h1>
+      <div class="menuSubtitle">
+        <svg class="icon" aria-hidden="true"><use href="#s-star"/></svg>
+        <span>猫爪金币</span>
+        <svg class="icon" aria-hidden="true"><use href="#s-star"/></svg>
+      </div>
+      <div class="menuButtons">
+        <button id="startGame" class="primary"><i aria-hidden="true"></i><span id="startLabel">开始游戏</span></button>
+        <div class="menuOptions">
+          <button id="menuStats" class="small"><svg class="icon" aria-hidden="true"><use href="#s-trophy"/></svg>我的成就</button>
+          <button id="menuHelp" class="small"><svg class="icon" aria-hidden="true"><use href="#s-help"/></svg>玩法说明</button>
+        </div>
+        <button id="newGame" hidden>重新开始</button>
+      </div>
+    </div>
+    <div class="menuFoot">
+      <span id="menuPrompt"><kbd>ENTER</kbd> 进入游戏</span>
+      <span id="menuSave" hidden>
+        <span><svg class="icon" aria-hidden="true"><use href="#s-coin"/></svg><b id="saveCoins">0</b></span>
+        <span>当前连胜 <b id="saveStreak">0</b></span>
+        <span>最佳连胜 <b id="saveBest">0</b></span>
+      </span>
+    </div>
+  </section>
+  <button class="pet" id="cat" aria-label="摸摸小猫" title="摸摸小猫"><span id="meow"></span></button>
+  <main id="board">
+    <section class="field" aria-label="抛硬币">
+      <div class="goal">
+        <h2><svg class="icon"><use href="#s-star"/></svg>连续正面 <span class="count"><b id="streak">0</b> / 9</span><svg class="icon"><use href="#s-star"/></svg></h2>
+        <div id="progress" role="progressbar" aria-label="连续正面" aria-valuemax="9" aria-valuemin="0" aria-valuenow="0"></div>
+      </div>
+      <div id="toss">
+        <div class="aura"></div>
+        <div id="twinkles" aria-hidden="true"></div>
+        <button id="coin" aria-label="点击金币抛掷">
+          <div id="rotation">
+            <svg class="face front" viewBox="0 0 64 64"><use href="#s-heads"/></svg>
+            <svg class="face back" viewBox="0 0 64 64"><use href="#s-tails"/></svg>
+          </div>
+        </button>
+        <div id="float" aria-hidden="true"></div>
+      </div>
+      <div class="action">
+        <div class="readout">
+          <span>正面概率 <b id="odds">30%</b></span><i></i>
+          <span>正面收益 <svg class="icon"><use href="#s-coin"/></svg><b id="gain">+3</b></span>
+        </div>
+        <button id="flip" class="primary"><span>抛硬币</span><kbd>SPACE</kbd></button>
+        <div id="collectWrap"><span id="hint">连出 2 次正面可领取奖金</span>
+          <button id="collect" hidden>收下奖金 <svg class="icon"><use href="#s-coin"/></svg><b id="pool">+10</b><kbd>E</kbd></button>
+        </div>
+      </div>
+    </section>
+    <aside id="shop" class="panel" aria-label="升级商店">
+      <div class="shopTitle">
+        <h2><svg class="icon"><use href="#s-shop"/></svg>升级商店</h2>
+        <span class="wallet" title="可用金币"><svg class="icon"><use href="#s-coin"/></svg><b id="wallet">0</b></span>
+      </div>
+      <div id="items"></div>
+    </aside>
+  </main>
+  <div id="shopCover" hidden></div>
+  <button id="openShop" class="square" aria-label="打开升级商店"><svg class="icon"><use href="#s-shop"/></svg>商店<span class="wallet"><svg class="icon"><use href="#s-coin"/></svg><b id="mWallet">0</b></span></button>
+  <footer>
+    <button id="totals" aria-label="查看本局数据">
+      <span><svg class="icon"><use href="#s-chart"/></svg>总抛掷 <b id="total">0</b></span><i></i>
+      <span><svg class="icon"><use href="#s-trophy"/></svg>最佳连胜 <b id="best">0</b></span>
+    </button>
+    <button id="history" aria-label="查看抛掷记录"><span>最近抛掷</span><span id="recent"></span></button>
+  </footer>
+  <div id="toast" hidden></div>
+  <div id="achievement" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <div class="sr" role="status" id="live"></div>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="panel inside">
+<div class="dialogTop"><h2 id="dialogTitle"></h2><button class="square" id="close" aria-label="关闭"><svg class="icon"><use href="#s-close"/></svg></button></div>
+<div id="dialogAward"></div>
+<div id="content"></div>
+</div></dialog>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body></html>
